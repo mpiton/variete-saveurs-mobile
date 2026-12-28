@@ -42,10 +42,12 @@ Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `ci`
 git clone https://github.com/mpiton/variete-saveurs-mobile.git
 cd variete-saveurs-mobile
 
-# Toolchain — dx is pinned to the dioxus crate version, it generates the
-# Gradle project and assembles the APK
+# Toolchain — dx is pinned to the dioxus 0.7 line, it generates the Gradle
+# project and assembles the APK. 0.7.11 and 0.7.12 are CLI-only releases: the
+# matching dioxus crate is 0.7.10. dx compares the two numbers anyway and
+# prints "dx and dioxus versions are incompatible!"; the build still completes
 rustup target add aarch64-linux-android
-cargo install dioxus-cli@0.7.9 --locked
+cargo install dioxus-cli@0.7.12 --locked
 
 # Run on a device or emulator
 dx serve --platform android

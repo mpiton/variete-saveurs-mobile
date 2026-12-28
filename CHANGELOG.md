@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Every direct dependency is at its latest compatible release and the whole
+  lockfile is refreshed. `rusqlite` 0.44.0 moves the bundled SQLite from 3.54.1
+  to 3.55.0; the schema and the migrations are unchanged. `dioxus` goes to
+  0.7.10 and `dx` to 0.7.12, so reinstall the CLI before building the APK (see
+  `CONTRIBUTING.md`). `reqwest` stays at 0.12 and `jni` at 0.21, for the reasons
+  written next to them in `Cargo.toml`.
+
+### Security
+
+- `serde_json` 1.0.157 clears RUSTSEC-2026-0649, -0650 and -0659, which failed
+  `cargo audit` and `cargo deny`. `rustix` 1.1.7 clears the RUSTSEC-2026-0486
+  warning. The yanked `serde` 1.0.229, `chacha20` 0.10.1, `field-offset` 0.3.6
+  and `pin-project-lite` 0.2.17 leave the lockfile.
+- RUSTSEC-2026-0717 (`tao` 0.34.8, held by dioxus) is documented in `deny.toml`.
+  The faulty code is X11-only and is not compiled for Android.
+
 ## [0.2.4] - 2026-11-23
 
 ### Security
