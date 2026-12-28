@@ -13,8 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   lockfile is refreshed. `rusqlite` 0.44.0 moves the bundled SQLite from 3.54.1
   to 3.55.0; the schema and the migrations are unchanged. `dioxus` goes to
   0.7.10 and `dx` to 0.7.12, so reinstall the CLI before building the APK (see
-  `CONTRIBUTING.md`). `reqwest` stays at 0.12 and `jni` at 0.21, for the reasons
-  written next to them in `Cargo.toml`.
+  `.github/CONTRIBUTING.md`). `reqwest` stays at 0.12 and `jni` at 0.21, for the
+  reasons written next to them in `Cargo.toml`.
 
 ### Security
 
